@@ -24,7 +24,7 @@ EFFECT_DURATION = 500
 def generate_random_text():
     length = random.randint(4, 6)
     chars = (
-        string.ascii_letters + string.digits + string.punctuation
+        string.ascii_letters + string.digits + string.punctuation + "·»→←↑↓"
     )
     return ''.join(random.choice(chars) for _ in range(length))
 
@@ -106,6 +106,19 @@ while True:
                     # game_state["active_words"].remove(matched)
                     game_state["score"] += 1
                 game_state["typed_text"] = ""
+            elif event.key == pygame.K_SPACE:
+                game_state["typed_text"] += '·'
+            elif event.key == pygame.K_TAB:
+                game_state["typed_text"] += '»'
+            elif event.key == pygame.K_UP:
+                game_state["typed_text"] += '↑'
+            elif event.key == pygame.K_DOWN:
+                game_state["typed_text"] += '↓'
+            elif event.key == pygame.K_LEFT:
+                game_state["typed_text"] += '←'
+            elif event.key == pygame.K_RIGHT:
+                game_state["typed_text"] += '→'
+
             else:
                 game_state["typed_text"] += event.unicode
 
